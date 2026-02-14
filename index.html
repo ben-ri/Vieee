@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Vie ❤️🌸</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to bottom right, #ff9a9e, #fecfef);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    padding: 60px 20px;
+    min-height: 100vh;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 2.8em;
+}
+
+p {
+    font-size: 1.3em;
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.6;
+}
+
+button {
+    background-color: #ff4d6d;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: #ff1e4d;
+}
+
+.cute {
+    font-size: 40px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.rose {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall 8s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+</style>
+
+<script>
+let currentPage = 1;
+
+function nextPage() {
+    document.getElementById("page" + currentPage).classList.remove("active");
+    currentPage++;
+    document.getElementById("page" + currentPage).classList.add("active");
+}
+
+function goToSecret() {
+    document.getElementById("page4").classList.remove("active");
+    document.getElementById("page5").classList.add("active");
+}
+
+function checkPassword() {
+    var password = document.getElementById("passwordInput").value;
+    if(password === "222000") {
+        document.getElementById("secretMessage").classList.remove("hidden");
+        document.getElementById("wrongPass").classList.add("hidden");
+        document.getElementById("nextFinal").classList.remove("hidden");
+    } else {
+        document.getElementById("wrongPass").classList.remove("hidden");
+    }
+}
+
+function goToFinal() {
+    document.getElementById("page5").classList.remove("active");
+    document.getElementById("page6").classList.add("active");
+    createRoses();
+}
+
+function createRoses() {
+    for (let i = 0; i < 40; i++) {
+        let rose = document.createElement("div");
+        rose.className = "rose";
+        rose.innerHTML = Math.random() > 0.5 ? "🌹" : "🌸";
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(rose);
+    }
+}
+</script>
+
+</head>
+<body>
+
+<div id="page1" class="page active">
+<div class="cute">🌸💖🌸</div>
+<h1>Hi My Sweet Vie 💕</h1>
+<p>Vitsono Sothu… I made something special for you. Click next slowly… okay? 😌</p>
+<button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<div id="page2" class="page">
+<div class="cute">🐻🌷💗</div>
+<h1>Before You...</h1>
+<p>Before you, love was just a word. After you, it became my whole world.</p>
+<button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<div id="page3" class="page">
+<div class="cute">🧸🌹✨</div>
+<h1>Little Things I Love About You</h1>
+<p>Your smile 🌸<br>Your laugh 💕<br>Your caring heart 🌷<br>The way you exist in my life 💖</p>
+<button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<div id="page4" class="page">
+<div class="cute">💍🌹💘</div>
+<h1>Important Question...</h1>
+<p>Vie… Will you choose me today, tomorrow, and forever?</p>
+<button onclick="goToSecret()">YES ❤️</button>
+<button onclick="nextPage()">Let Me Think 😜</button>
+</div>
+
+<div id="page5" class="page">
+<div class="cute">🔐💗🔑</div>
+<h1>One More Thing...</h1>
+<p><strong>Figure out the password yourself 😉</strong></p>
+
+<input type="password" id="passwordInput" placeholder="Enter password">
+<br><br>
+<button onclick="checkPassword()">Unlock ❤️</button>
+
+<p id="wrongPass" class="hidden">Hehe… not quite right 😜</p>
+
+<div id="secretMessage" class="hidden">
+<p>
+Vie…  
+If you solved this, you truly know us.  
+
+No matter where life takes us,  
+No matter how hard days become,  
+I choose you.  
+
+I choose your smile.  
+I choose your flaws.  
+I choose your silence and your laughter.  
+
+I don't want a perfect love story.  
+I just want a real one — with you.  
+
+Forever yours,  
+Bennn ❤️🌸
+</p>
+</div>
+
+<button id="nextFinal" class="hidden" onclick="goToFinal()">One Last Thing 💕</button>
+</div>
+
+<div id="page6" class="page">
+<h1>Happy Valentine's Day My Love ❤️🌹🌸</h1>
+<p>
+Vie, you are the most beautiful part of my life.  
+May this Valentine's Day remind you how deeply you are loved.  
+Forever yours, Bennn 💖
+</p>
+</div>
+
+<footer>Made with love by Bennn 💕</footer>
+
+</body>
+</html>
